@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="sheet"><h1>Подтвердите удаление</h1><p>Удалить «{{ item }}»?{% if category %} Вместе с категорией будут удалены все связанные заявки ({{ count }}).{% endif %}</p><form method="post">{% csrf_token %}<button>Да, удалить</button> <a href="{% url back %}">Отмена</a></form></section>{% endblock %}
