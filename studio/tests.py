@@ -108,7 +108,9 @@ class PortalTests(TestCase):
         item.room = image()
         item.save()
         url = item.room.url
-        self.assertEqual(self.client.get(url).status_code, 200)
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        response.close()
         item.owner = self.admin
         item.save()
         self.assertEqual(self.client.get(url).status_code, 404)
