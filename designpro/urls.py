@@ -1,5 +1,3 @@
-from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 from studio import views
@@ -16,5 +14,7 @@ urlpatterns = [
     path("superadmin/<int:pk>/decision/", views.decide, name="decide"),
     path("superadmin/categories/", views.categories, name="categories"),
     path("superadmin/categories/<int:pk>/delete/", views.delete_category, name="delete_category"),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path("media/rooms/<str:name>", views.room_file, name="room_file"),
+    path("media/designs/<str:name>", views.design_file, name="design_file"),
+]
 

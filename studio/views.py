@@ -3,7 +3,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
-from django.http import HttpResponse
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import Register, BriefForm, Decision, CategoryForm
 from .models import Brief, Category
@@ -17,7 +17,7 @@ def home(request):
 
 
 def register(request):
-    form = Register(request.POST or None)
+    form = Register(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:
             user = form.save()
@@ -114,3 +114,14 @@ def delete_category(request, pk):
         return redirect("categories")
     return render(request, "confirm.html", {"item": cat.name, "category": True, "count": cat.brief_set.count(), "back": "categories"})
 
+
+@login_required
+def room_file(request, name):
+    items = Brief.objects.all() if request.user.is_superuser else Brief.objects.filter(owner=request.user)
+    item = get_object_or_404(items, room="rooms/" + name)
+    return FileResponse(item.room.open("rb"), filename=name)
+
+
+def design_file(request, name):
+    item = get_object_or_404(Brief, status=Brief.Status.DONE, design="designs/" + name)
+    return FileResponse(item.design.open("rb"), filename=name)

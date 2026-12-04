@@ -102,3 +102,15 @@ class PortalTests(TestCase):
         self.assertFalse(Brief.objects.filter(pk=item.pk).exists())
         self.assertRedirects(self.client.post(reverse("categories"),{"name":"Новая категория"}),reverse("categories"))
 
+
+    def test_room_plan_is_private(self):
+        item = self.brief()
+        item.room = image()
+        item.save()
+        url = item.room.url
+        self.assertEqual(self.client.get(url).status_code, 200)
+        item.owner = self.admin
+        item.save()
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.logout()
+        self.assertEqual(self.client.get(url).status_code, 302)
