@@ -44,7 +44,7 @@ def cabinet(request):
 
 @login_required
 def create(request):
-    form = BriefForm(request.POST if request.method == "POST" else None, request.FILES)
+    form = BriefForm(request.POST if request.method == "POST" else None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         item = form.save(commit=False)
         item.owner = request.user
@@ -81,7 +81,7 @@ def dashboard(request):
 @administrator
 def decide(request, pk):
     item = get_object_or_404(Brief, pk=pk, status=Brief.Status.NEW)
-    form = Decision(request.POST if request.method == "POST" else None, request.FILES)
+    form = Decision(request.POST if request.method == "POST" else None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         with transaction.atomic():
