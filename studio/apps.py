@@ -2,4 +2,8 @@ from django.apps import AppConfig
 
 
 class StudioConfig(AppConfig):
-    name = 'studio'
+    name = "studio"
+
+    def ready(self):
+        from . import signals
+
